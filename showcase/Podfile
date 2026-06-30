@@ -1,0 +1,6 @@
+platform :ios, '18.6'
+
+target 'Showcase' do
+  use_frameworks!
+  pod 'GossipStack', '1.0.0'
+end

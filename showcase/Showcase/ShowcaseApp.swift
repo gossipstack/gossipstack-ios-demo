@@ -11,26 +11,36 @@
 //  See https://docs.gossipstack.com for full documentation.
 
 import SwiftUI
-import GossipStack
 
 @main
 struct ShowcaseApp: App {
 
-    /// The coordinator responsible for initialising and managing the GossipStack SDK.
-    private let manager = SDKManager()
+    /// Initialises the GossipStack SDK in guest mode at app launch.
+    private let sdkManager = SDKManager()
+
+    /// Owns the app's authentication state and bridges sign-in/out events
+    /// to `GossipStackSDK.shared.login(ssoUser:ssoHash:)` and `.logout()`.
+    @State private var sessionManager = SessionManager()
+
+    /// Receives SDK toast events and drives the custom `ToastView` overlay.
+    private let toastManager = ToastManager()
 
     /// Bootstraps the app.
     ///
-    /// Called once by the SwiftUI runtime before the first scene is rendered.
-    /// The SDK is set up here rather than lazily to guarantee it is ready
-    /// before any view appears.
+    /// SDK setup runs before the first scene renders. `SessionManager` starts
+    /// in guest mode and upgrades the SDK session after a successful sign-in.
     init() {
-        self.manager.setup()
+        self.sdkManager.setup(toastDelegate: toastManager)
     }
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environment(sessionManager)
+                .environment(toastManager)
+                .task {
+                    await sessionManager.signIn()
+                }
         }
     }
 }

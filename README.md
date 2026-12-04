@@ -2,23 +2,20 @@
 
 A minimal SwiftUI demo app showcasing the integration of the [GossipStack iOS SDK](https://github.com/gossipstack/gossipstack-ios).
 
-GossipStack provides drop-in social feature SDKs for web and mobile applications. This app demonstrates the **Echo** commenting solution through `GSKEchoView` and `GSKEchoPreview` components.
+GossipStack provides drop-in social feature SDKs for web and mobile applications. This app demonstrates both the **Chronicle** social feed solution through `GSKChronicleView` and the **Echo** commenting solution through `GSKEchoView` and `GSKEchoPreview` components.
 
 ## 📱 Screenshots
 
 <p align="center">
-  <img src="https://static.gossipstack.com/github/media/gs-showcase-img-1.webp" width="400" alt="Echo View" />
-  <img src="https://static.gossipstack.com/github/media/gs-showcase-img-3.webp" width="400" alt="Echo Preview" />
-  <img src="https://static.gossipstack.com/github/media/gs-showcase-img-2.webp" width="400" alt="Echo Thread" />
-  <img src="https://static.gossipstack.com/github/media/gs-showcase-img-4.webp" width="400" alt="Echo Composer" />
+  <img src="https://static.gossipstack.com/github/media/gs-showcase-img-1x.webp" width="400" alt="GSKChronicleView + Custom Widget" />
+  <img src="https://static.gossipstack.com/github/media/gs-showcase-img-2x.webp" width="400" alt="GSKChronicleView + Custom Ad View" />
 </p>
 
-
 - iOS 18.6 or later
-- Xcode 26.2 or later
+- Xcode 27 or later
 - Swift 5.9 or later
-- CocoaPods (or Swift Package Manager)
-- A GossipStack account with an active **Echo** subscription
+- Swift Package Manager
+- A GossipStack account with an active **Echo** and/or **Chronicle** subscription
 
 > Don't have an account yet? Head over to dashboard.gossipstack.com, create your account,
 set up a project, and subscribe to Echo (commenting) or Chronicle (social feed).
@@ -32,29 +29,38 @@ Your app-id and project-id will be available in the dashboard once your applicat
    cd gossipstack-ios-demo/Showcase
    ```
 
-2. Install dependencies:
+2. Open the project:
    ```bash
-   pod install
+   open -a xcode Showcase.xcodeproj
    ```
 
-3. Open the workspace:
-   ```bash
-   open -a xcode Showcase.xcworkspace
-   ```
+3. Xcode will resolve the GossipStack SDK package automatically via Swift Package Manager.
 
 ## 🔧 Configuration
 
 Before running the app, open `PageContext.swift` and replace the placeholder values with your own configuration from the [GossipStack dashboard](https://dashboard.gossipstack.com):
 
 ```swift
+// PageContext.swift
+
 static let demo = PageContext(
     projectId: "__YOUR_PROJECT_ID__",
     appId: "__YOUR_APP_ID__",
     pageId: "__YOUR_PAGE_ID__",
     canonicalURL: "https://yourdomain.com/posts/your-web-link-to-post-id-123",
     template: .threaded,
-    displayAsPreviewCarousel: false
-)
+    displayAsPreviewCarousel: false)
+
+    ...
+
+// MockAuthService.swift
+
+// Replace these with the values your backend returns for the signed-in user.
+// Your backend must sign the ssoUser payload with your GSK SSO private key.
+// See: https://docs.gossipstack.com/single-sign-on
+ssoUser: "__REPLACE_WITH_BACKEND_SIGNED_SSO_USER__"
+ssoHash: "__REPLACE_WITH_BACKEND_SIGNED_SSO_HASH__"
+
 ```
 
 Build and run.
@@ -63,11 +69,7 @@ Build and run.
 
 For the full iOS integration guide, theming, localization, and advanced configuration, visit the official documentation:
 
-**[Echo iOS SDK Documentation →](https://docs.gossipstack.com/echo-installation-ios)**
-
-## ⚠️ Troubleshooting
-
-If you encounter a `sandbox: rsync deny` error during build, set **Build Settings → User Script Sandboxing** (`ENABLE_USER_SCRIPT_SANDBOXING`) to `No`.
+**[iOS SDK — Echo & Chronicle Installation](https://docs.gossipstack.com/echo-chronicle-installation-ios)**
 
 ## License
 
